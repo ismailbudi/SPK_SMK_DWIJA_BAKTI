@@ -26,6 +26,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::updateOrCreate(
+            ['username' => 'kepala_sekolah'],
+            [
+                'name' => 'Kepala Sekolah',
+                'email' => 'kepalasekolah@smkdwijabhakti.sch.id',
+                'password' => Hash::make('password'),
+                'role' => 'kepala_sekolah',
+            ]
+        );
+
         $periode = Periode::updateOrCreate(
             ['nama' => '2026/2027 - Ganjil'],
             [

@@ -14,7 +14,7 @@
         </div>
         <div class="meta d-none d-sm-block">
             <strong>{{ Auth::user()->name ?? 'Admin' }}</strong>
-            <span>{{ Auth::user()->role === 'admin' ? 'Administrator' : 'Viewer' }}</span>
+            <span>{{ Auth::user()->roleLabel() }}</span>
         </div>
         <form action="{{ route('logout') }}" method="POST" class="mb-0">
             @csrf

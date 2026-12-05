@@ -9,22 +9,24 @@
             <i class="bi bi-people-fill"></i>
             <span>Data Siswa</span>
         </a>
-        <a href="{{ route('kriteria.index') }}" class="{{ request()->routeIs('kriteria.*') ? 'active' : '' }}">
-            <i class="bi bi-table"></i>
-            <span>Data Kriteria</span>
-        </a>
-        <a href="{{ route('nilai.index') }}" class="{{ request()->routeIs('nilai.*') ? 'active' : '' }}">
-            <i class="bi bi-pencil-square"></i>
-            <span>Input Nilai</span>
-        </a>
-        <a href="{{ route('roc.index') }}" class="{{ request()->routeIs('roc.*') ? 'active' : '' }}">
-            <i class="bi bi-calculator"></i>
-            <span>Perhitungan ROC</span>
-        </a>
-        <a href="{{ route('moora.index') }}" class="{{ request()->routeIs('moora.*') ? 'active' : '' }}">
-            <i class="bi bi-diagram-3"></i>
-            <span>Perhitungan MOORA</span>
-        </a>
+        @unless (Auth::user()->isKepalaSekolah())
+            <a href="{{ route('kriteria.index') }}" class="{{ request()->routeIs('kriteria.*') ? 'active' : '' }}">
+                <i class="bi bi-table"></i>
+                <span>Data Kriteria</span>
+            </a>
+            <a href="{{ route('nilai.index') }}" class="{{ request()->routeIs('nilai.*') ? 'active' : '' }}">
+                <i class="bi bi-pencil-square"></i>
+                <span>Input Nilai</span>
+            </a>
+            <a href="{{ route('roc.index') }}" class="{{ request()->routeIs('roc.*') ? 'active' : '' }}">
+                <i class="bi bi-calculator"></i>
+                <span>Perhitungan ROC</span>
+            </a>
+            <a href="{{ route('moora.index') }}" class="{{ request()->routeIs('moora.*') ? 'active' : '' }}">
+                <i class="bi bi-diagram-3"></i>
+                <span>Perhitungan MOORA</span>
+            </a>
+        @endunless
         <a href="{{ route('ranking.index') }}" class="{{ request()->routeIs('ranking.*') ? 'active' : '' }}">
             <i class="bi bi-bar-chart-line-fill"></i>
             <span>Hasil Perangkingan</span>

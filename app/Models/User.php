@@ -48,4 +48,18 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    public function isKepalaSekolah(): bool
+    {
+        return $this->role === 'kepala_sekolah';
+    }
+
+    public function roleLabel(): string
+    {
+        return match ($this->role) {
+            'admin' => 'Administrator',
+            'kepala_sekolah' => 'Kepala Sekolah',
+            default => 'Viewer',
+        };
+    }
 }

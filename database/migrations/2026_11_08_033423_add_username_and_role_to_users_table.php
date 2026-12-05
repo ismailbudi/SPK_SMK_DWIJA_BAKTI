@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('username')->unique()->after('id');
-            $table->enum('role', ['admin', 'viewer'])->default('admin')->after('username');
+            $table->enum('role', ['admin', 'kepala_sekolah', 'viewer'])->default('admin')->after('username');
             $table->string('name')->nullable()->change();
         });
     }

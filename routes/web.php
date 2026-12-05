@@ -26,18 +26,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('siswa', SiswaController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('kriteria', KriteriaController::class)
-        ->parameters(['kriteria' => 'kriteria'])
-        ->only(['index', 'store', 'update', 'destroy']);
 
-    Route::get('/nilai', [NilaiController::class, 'index'])->name('nilai.index');
-    Route::post('/nilai', [NilaiController::class, 'store'])->name('nilai.store');
+    Route::middleware('role:admin,viewer')->group(function () {
+        Route::resource('kriteria', KriteriaController::class)
+            ->parameters(['kriteria' => 'kriteria'])
+            ->only(['index', 'store', 'update', 'destroy']);
 
-    Route::get('/roc', [RocController::class, 'index'])->name('roc.index');
-    Route::post('/roc', [RocController::class, 'hitung'])->name('roc.hitung');
+        Route::get('/nilai', [NilaiController::class, 'index'])->name('nilai.index');
+        Route::post('/nilai', [NilaiController::class, 'store'])->name('nilai.store');
 
-    Route::get('/moora', [MooraController::class, 'index'])->name('moora.index');
-    Route::post('/moora', [MooraController::class, 'hitung'])->name('moora.hitung');
+        Route::get('/roc', [RocController::class, 'index'])->name('roc.index');
+        Route::post('/roc', [RocController::class, 'hitung'])->name('roc.hitung');
+
+        Route::get('/moora', [MooraController::class, 'index'])->name('moora.index');
+        Route::post('/moora', [MooraController::class, 'hitung'])->name('moora.hitung');
+    });
 
     Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
     Route::post('/ranking/refresh', [RankingController::class, 'refresh'])->name('ranking.refresh');
